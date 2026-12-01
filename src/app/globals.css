@@ -1,22 +1,117 @@
 @import "tailwindcss";
 
 /*
- * System font stacks (no web-font downloads). A dedicated typeface arrives
- * with the design-system phase; until then this keeps builds hermetic.
+ * ETE Alumni design system — "Signal".
+ *
+ * Concept: an academic institution built on electronics and telecom. Deep
+ * ink neutrals carry the editorial, archival tone; an electric indigo brand
+ * colour and a cyan "signal" accent carry the engineering energy.
+ *
+ * System font stacks only (no web-font downloads) so builds stay hermetic.
+ * Headings use a refined serif stack for an editorial, academic voice.
  */
-@theme inline {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Book Antiqua", Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas,
+    monospace;
+
+  /*
+   * Ink neutrals. The default zinc scale is remapped to a cool, faintly
+   * indigo-tinted ink so every existing surface inherits the new palette
+   * without per-component rewrites.
+   */
+  --color-zinc-50: oklch(0.985 0.004 270);
+  --color-zinc-100: oklch(0.963 0.007 270);
+  --color-zinc-200: oklch(0.918 0.012 270);
+  --color-zinc-300: oklch(0.862 0.017 270);
+  --color-zinc-400: oklch(0.708 0.025 270);
+  --color-zinc-500: oklch(0.555 0.03 272);
+  --color-zinc-600: oklch(0.446 0.034 274);
+  --color-zinc-700: oklch(0.372 0.038 276);
+  --color-zinc-800: oklch(0.279 0.04 278);
+  --color-zinc-900: oklch(0.205 0.042 280);
+  --color-zinc-950: oklch(0.145 0.038 282);
+
+  /* Brand: electric indigo. */
+  --color-brand-50: oklch(0.971 0.016 280);
+  --color-brand-100: oklch(0.938 0.035 281);
+  --color-brand-200: oklch(0.882 0.067 282);
+  --color-brand-300: oklch(0.8 0.112 283);
+  --color-brand-400: oklch(0.7 0.165 284);
+  --color-brand-500: oklch(0.6 0.215 285);
+  --color-brand-600: oklch(0.53 0.235 284);
+  --color-brand-700: oklch(0.465 0.215 283);
+  --color-brand-800: oklch(0.39 0.175 282);
+  --color-brand-900: oklch(0.33 0.135 282);
+  --color-brand-950: oklch(0.23 0.1 283);
+
+  /* Signal: cyan accent for highlights, live states and data. */
+  --color-signal-50: oklch(0.984 0.019 200);
+  --color-signal-100: oklch(0.956 0.045 203);
+  --color-signal-200: oklch(0.917 0.08 205);
+  --color-signal-300: oklch(0.865 0.127 207);
+  --color-signal-400: oklch(0.789 0.154 211);
+  --color-signal-500: oklch(0.715 0.143 215);
+  --color-signal-600: oklch(0.609 0.126 221);
+  --color-signal-700: oklch(0.52 0.105 223);
+
+  --shadow-soft: 0 1px 2px oklch(0.2 0.04 280 / 0.04),
+    0 4px 16px -4px oklch(0.2 0.04 280 / 0.08);
+  --shadow-lift: 0 2px 4px oklch(0.2 0.04 280 / 0.04),
+    0 18px 40px -12px oklch(0.3 0.12 284 / 0.22);
+  --shadow-glow: 0 0 0 1px oklch(0.6 0.215 285 / 0.12),
+    0 12px 32px -8px oklch(0.53 0.235 284 / 0.45);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.8);
+    }
+  }
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-zinc-50 font-sans text-zinc-900 antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2 {
+    @apply font-display;
+    letter-spacing: -0.015em;
   }
 
   ::selection {
-    @apply bg-zinc-900 text-white;
+    @apply bg-brand-600 text-white;
   }
 
   /*
@@ -24,7 +119,79 @@
    * their own focus treatment must explicitly override this.
    */
   :focus-visible {
-    outline: 2px solid var(--color-zinc-900);
+    outline: 2px solid var(--color-brand-600);
     outline-offset: 2px;
+  }
+
+  /* Form controls share one refined treatment across every surface. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    @apply rounded-lg shadow-xs transition-[border-color,box-shadow];
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply border-brand-500 ring-4 ring-brand-500/15 outline-none;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-brand-600);
+  }
+
+  input[type="file"]::file-selector-button {
+    @apply mr-3 cursor-pointer rounded-lg border-0 bg-brand-50 px-3 py-1.5 text-sm font-medium text-brand-700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Fine engineering grid used behind hero and auth surfaces. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, oklch(0.55 0.03 272 / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.55 0.03 272 / 0.08) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, oklch(1 0 0 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(1 0 0 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 40%, transparent);
+  }
+
+  .mask-radial {
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  .text-gradient-brand {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-brand-600) 10%,
+      var(--color-brand-500) 45%,
+      var(--color-signal-500) 95%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }

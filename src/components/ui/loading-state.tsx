@@ -20,7 +20,7 @@ export function LoadingState({
     >
       <span
         aria-hidden="true"
-        className="h-6 w-6 animate-spin rounded-full border-2 border-zinc-300 border-t-zinc-900"
+        className="h-6 w-6 animate-spin rounded-full border-2 border-brand-100 border-t-brand-600"
       />
       <span className="text-sm font-medium text-zinc-600">{label}</span>
     </div>

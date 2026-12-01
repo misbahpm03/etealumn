@@ -33,7 +33,7 @@ export function SignOutButton({ className }: { className?: string }) {
         }
       }}
       className={cn(
-        "inline-flex h-10 cursor-pointer items-center justify-center rounded-md border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:cursor-wait disabled:opacity-70 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none",
+        "inline-flex h-10 cursor-pointer items-center justify-center rounded-xl border border-zinc-200 bg-white px-4 text-sm font-medium text-zinc-700 shadow-xs transition-colors hover:border-brand-300 hover:text-brand-700 disabled:cursor-wait disabled:opacity-70 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none",
         className,
       )}
     >

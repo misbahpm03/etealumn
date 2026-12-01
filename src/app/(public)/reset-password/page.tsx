@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Container } from "@/components/ui/container";
+import { AuthShell } from "@/components/layout/auth-shell";
 import { PageHeader } from "@/components/ui/page-header";
 import { ResetPasswordForm } from "@/features/auth/reset-password-form";
 import { getCurrentAuthUser } from "@/infrastructure/supabase/server-session";
@@ -30,13 +30,13 @@ export default async function ResetPasswordPage() {
   }
 
   return (
-    <Container narrow className="py-10">
+    <AuthShell>
       <PageHeader
         eyebrow="Members"
         title="Set a new password"
         description="Choose a new password for your account."
       />
       <ResetPasswordForm />
-    </Container>
+    </AuthShell>
   );
 }

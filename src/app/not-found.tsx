@@ -9,7 +9,16 @@ export const metadata: Metadata = { title: "Page not found" };
 /** Global 404 page. */
 export default function NotFound() {
   return (
-    <Container narrow className="py-16">
+    <Container narrow className="py-16 sm:py-24">
+      <p
+        aria-hidden="true"
+        className="text-gradient-brand text-center font-display text-[7rem] leading-none font-semibold tracking-tighter sm:text-[10rem]"
+      >
+        404
+      </p>
+      <p className="mt-2 mb-10 text-center font-mono text-xs tracking-[0.2em] text-zinc-500 uppercase">
+        Signal lost
+      </p>
       <EmptyState
         title="Page not found"
         description="The page you are looking for does not exist or may have been moved."

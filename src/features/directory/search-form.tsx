@@ -13,9 +13,9 @@ export interface DirectoryFilters {
 }
 
 const inputClass =
-  "w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:outline-none";
+  "w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none";
 
-const labelClass = "mb-1 block text-xs font-medium text-zinc-600";
+const labelClass = "mb-1.5 block text-xs font-semibold tracking-wide text-zinc-600";
 
 /**
  * Native GET form — no client JavaScript. Submitting navigates to /alumni
@@ -34,7 +34,7 @@ export function DirectorySearchForm({
     <form
       method="get"
       action={routes.public.alumni}
-      className="rounded-lg border border-zinc-200 bg-white p-4"
+      className="rounded-3xl border border-zinc-200/80 bg-white p-5 shadow-soft sm:p-6"
     >
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2">
@@ -151,13 +151,13 @@ export function DirectorySearchForm({
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <button
           type="submit"
-          className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="rounded-xl bg-linear-to-b from-brand-500 to-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-glow ring-1 ring-inset ring-white/15 transition-all hover:-translate-y-px hover:to-brand-600 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           Search
         </button>
         <a
           href={routes.public.alumni}
-          className="rounded-md border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 shadow-xs transition-colors hover:border-brand-300 hover:text-brand-700 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           Clear
         </a>

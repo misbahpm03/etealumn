@@ -11,7 +11,7 @@ export function Card({ children, className }: CardProps) {
   return (
     <div
       className={cn(
-        "rounded-lg border border-zinc-200 bg-white p-6 shadow-xs",
+        "rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-soft",
         className,
       )}
     >

@@ -15,7 +15,7 @@ export function Pagination({
   if (totalPages <= 1) return null;
   const window = visiblePages(page, totalPages);
   const linkClass =
-    "rounded-md border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:outline-none";
+    "rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 shadow-xs transition-colors hover:border-brand-300 hover:text-brand-700 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none";
 
   return (
     <nav aria-label="Directory pages" className="mt-8 flex items-center justify-center gap-2">
@@ -40,7 +40,7 @@ export function Pagination({
           <span
             key={item}
             aria-current="page"
-            className="rounded-md bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white"
+            className="rounded-xl bg-zinc-950 px-3 py-1.5 text-sm font-semibold text-white shadow-soft"
           >
             {item}
           </span>

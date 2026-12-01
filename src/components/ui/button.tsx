@@ -6,17 +6,19 @@ type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-zinc-900 text-white hover:bg-zinc-700",
+  primary:
+    "bg-linear-to-b from-brand-500 to-brand-700 text-white shadow-glow ring-1 ring-inset ring-white/15 hover:-translate-y-px hover:from-brand-500 hover:to-brand-600 active:translate-y-0",
   secondary:
-    "border border-zinc-300 bg-white text-zinc-900 hover:border-zinc-400 hover:bg-zinc-50",
-  ghost: "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900",
-  danger: "bg-red-700 text-white hover:bg-red-600",
+    "border border-zinc-200 bg-white text-zinc-900 shadow-soft hover:-translate-y-px hover:border-brand-300 hover:text-brand-700 active:translate-y-0",
+  ghost: "text-zinc-700 hover:bg-brand-50 hover:text-brand-700",
+  danger:
+    "bg-linear-to-b from-red-600 to-red-700 text-white shadow-soft ring-1 ring-inset ring-white/10 hover:from-red-500 hover:to-red-600",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-sm",
-  md: "h-10 px-4 text-sm",
-  lg: "h-12 px-6 text-base",
+  sm: "h-8 rounded-lg px-3 text-sm",
+  md: "h-10 rounded-xl px-4 text-sm",
+  lg: "h-12 rounded-xl px-6 text-base",
 };
 
 interface ButtonBaseProps {
@@ -47,8 +49,8 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors",
-    "focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none",
+    "inline-flex cursor-pointer items-center justify-center gap-2 font-semibold whitespace-nowrap transition-all duration-200",
+    "focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none",
     "disabled:pointer-events-none disabled:opacity-50",
     variantClasses[variant],
     sizeClasses[size],

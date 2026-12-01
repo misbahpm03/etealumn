@@ -85,7 +85,7 @@ export default async function PublicProfilePage({
     <Container className="py-10">
       <Link
         href={routes.public.alumni}
-        className="text-sm font-medium text-zinc-600 hover:text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:outline-none"
+        className="text-sm font-medium text-zinc-600 hover:text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
       >
         ← Back to directory
       </Link>
@@ -218,7 +218,7 @@ export default async function PublicProfilePage({
                 Email:{" "}
                 <a
                   href={`mailto:${profile.email}`}
-                  className="font-medium text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:outline-none"
+                  className="font-medium text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
                 >
                   {profile.email}
                 </a>
@@ -232,7 +232,7 @@ export default async function PublicProfilePage({
                   href={url}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-medium break-all text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:outline-none"
+                  className="font-medium break-all text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
                 >
                   {url}
                 </a>
@@ -276,7 +276,7 @@ function ProfileFacts({ profile }: { profile: PublicProfileDetail }) {
             {fact.href ? (
               <Link
                 href={fact.href}
-                className="font-medium text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:outline-none"
+                className="font-medium text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
               >
                 {fact.value}
               </Link>

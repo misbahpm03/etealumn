@@ -9,7 +9,7 @@ import type { Batch, Document, DocumentCategory } from "@/types";
 const INITIAL_STATE: ArchiveActionResult = { ok: false, error: "" };
 
 const INPUT_CLASSES =
-  "block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 disabled:opacity-60";
+  "block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 disabled:opacity-60";
 const LABEL_CLASSES = "mb-1 block text-sm font-medium text-zinc-900";
 const FIELD_ERROR_CLASSES = "mt-1 text-sm text-red-700";
 
@@ -222,7 +222,7 @@ export function DocumentEditForm({
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-10 cursor-pointer items-center justify-center rounded-md bg-zinc-900 px-4 text-sm font-medium text-white hover:bg-zinc-700 disabled:cursor-wait disabled:opacity-70 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="inline-flex h-10 cursor-pointer items-center justify-center rounded-xl bg-linear-to-b from-brand-500 to-brand-700 px-4 text-sm font-semibold text-white shadow-glow ring-1 ring-inset ring-white/15 transition-all hover:-translate-y-px hover:to-brand-600 disabled:cursor-wait disabled:opacity-70 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {pending ? "Saving…" : "Save changes"}
         </button>

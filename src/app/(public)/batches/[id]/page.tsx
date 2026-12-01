@@ -71,7 +71,7 @@ export default async function BatchDetailPage({
     <Container className="py-10">
       <Link
         href={routes.public.batches}
-        className="text-sm font-medium text-zinc-600 hover:text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:outline-none"
+        className="text-sm font-medium text-zinc-600 hover:text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
       >
         ← All batches
       </Link>

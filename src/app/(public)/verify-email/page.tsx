@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/ui/container";
+import { AuthShell } from "@/components/layout/auth-shell";
 import { PageHeader } from "@/components/ui/page-header";
 import { ResendVerificationForm } from "@/features/auth/resend-verification-form";
 
@@ -12,13 +12,13 @@ export const metadata: Metadata = { title: "Verify Your Email" };
  */
 export default function VerifyEmailPage() {
   return (
-    <Container narrow className="py-10">
+    <AuthShell>
       <PageHeader
         eyebrow="Members"
         title="Check your inbox"
         description="Open the verification link we emailed you to continue. If the link expired, request a new one below."
       />
       <ResendVerificationForm />
-    </Container>
+    </AuthShell>
   );
 }

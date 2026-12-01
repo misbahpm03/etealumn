@@ -35,10 +35,10 @@ const ACTIONS: Record<string, LifecycleAction> = {
 };
 
 const BUTTON_CLASSES =
-  "inline-flex h-9 cursor-pointer items-center justify-center rounded-md px-3 text-sm font-medium disabled:cursor-wait disabled:opacity-70 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none";
+  "inline-flex h-9 cursor-pointer items-center justify-center rounded-md px-3 text-sm font-medium disabled:cursor-wait disabled:opacity-70 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none";
 
 const VARIANTS = {
-  primary: "bg-zinc-900 text-white hover:bg-zinc-700",
+  primary: "bg-linear-to-b from-brand-500 to-brand-700 text-white shadow-glow hover:to-brand-600",
   secondary: "border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50",
   danger: "border border-red-300 bg-white text-red-700 hover:bg-red-50",
 } as const;

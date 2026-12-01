@@ -141,7 +141,7 @@ export default async function PublicArchiveDetailPage({
               </p>
               <Link
                 href={routes.portal.archive}
-                className="mt-3 inline-flex h-9 items-center justify-center rounded-md bg-zinc-900 px-3 text-sm font-medium text-white hover:bg-zinc-700"
+                className="mt-3 inline-flex h-9 items-center justify-center rounded-xl bg-linear-to-b from-brand-500 to-brand-700 px-3 text-sm font-semibold text-white shadow-glow ring-1 ring-inset ring-white/15 transition-all hover:-translate-y-px hover:to-brand-600"
               >
                 Open in the portal
               </Link>
@@ -154,7 +154,7 @@ export default async function PublicArchiveDetailPage({
               </p>
               <Link
                 href={routes.public.signIn}
-                className="mt-3 inline-flex h-9 items-center justify-center rounded-md bg-zinc-900 px-3 text-sm font-medium text-white hover:bg-zinc-700"
+                className="mt-3 inline-flex h-9 items-center justify-center rounded-xl bg-linear-to-b from-brand-500 to-brand-700 px-3 text-sm font-semibold text-white shadow-glow ring-1 ring-inset ring-white/15 transition-all hover:-translate-y-px hover:to-brand-600"
               >
                 Sign in to download
               </Link>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 import {
   publicNavItems,
@@ -11,74 +11,100 @@ import {
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
+import { BrandMark } from "./brand-mark";
 
-/** Public website header with responsive navigation. */
+const focusRing =
+  "focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none";
+
+/** Public website header: floating glass bar with responsive navigation. */
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isActive = (href: string) =>
+    href === routes.public.home
+      ? pathname === href
+      : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header
+      className={cn(
+        "sticky top-0 z-40 transition-all duration-300",
+        scrolled || menuOpen
+          ? "border-b border-zinc-200/70 bg-white/80 shadow-soft backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent",
+      )}
+    >
+      <div className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href={routes.public.home}
-          className="flex items-center gap-3 rounded-md focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className={cn("group flex items-center gap-3 rounded-xl", focusRing)}
           aria-label={`${siteConfig.name} — home`}
         >
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-md bg-zinc-900 text-sm font-bold text-white"
-          >
-            ETE
-          </span>
+          <BrandMark className="transition-transform duration-300 group-hover:-rotate-6" />
           <span className="leading-tight">
-            <span className="block text-sm font-semibold text-zinc-900">
+            <span className="block font-display text-base font-semibold text-zinc-950">
               {siteConfig.shortName}
             </span>
-            <span className="block text-xs text-zinc-500">
-              {siteConfig.department}
+            <span className="block text-[11px] font-medium tracking-wide text-zinc-500">
+              Alumni Network &amp; Academic Archive
             </span>
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-0.5 rounded-full border border-zinc-200/80 bg-white/70 p-1 shadow-xs backdrop-blur lg:flex"
+        >
           {publicNavItems.map((item) => {
-            const isActive = pathname === item.href;
+            const active = isActive(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isActive ? "page" : undefined}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                  "focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none",
-                  isActive
-                    ? "bg-zinc-100 text-zinc-900"
-                    : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900",
+                  "rounded-full px-3.5 py-1.5 text-sm font-medium transition-all",
+                  focusRing,
+                  active
+                    ? "bg-zinc-950 text-white shadow-sm"
+                    : "text-zinc-600 hover:bg-brand-50 hover:text-brand-700",
                 )}
               >
-                {item.label}
+                {item.label === "Department Memory" ? "Memory" : item.label}
               </Link>
             );
           })}
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button href={signInNavItem.href} size="sm" className="hidden sm:inline-flex">
+          <Button href={signInNavItem.href} size="sm" className="hidden px-4 sm:inline-flex">
             {signInNavItem.label}
+            <span aria-hidden="true">→</span>
           </Button>
           <button
             type="button"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-zinc-700 hover:bg-zinc-100 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none lg:hidden"
+            className={cn(
+              "inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 shadow-xs hover:text-brand-700 lg:hidden",
+              focusRing,
+            )}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            <span aria-hidden="true" className="text-xl leading-none">
-              {menuOpen ? "✕" : "☰"}
-            </span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h10" />}
+            </svg>
           </button>
         </div>
       </div>
@@ -87,23 +113,23 @@ export function SiteHeader() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile"
-          className="border-t border-zinc-200 bg-white px-4 py-3 sm:px-6 lg:hidden"
+          className="animate-fade-up border-t border-zinc-200/70 px-4 pt-3 pb-5 sm:px-6 lg:hidden"
         >
-          <ul className="flex flex-col gap-1">
+          <ul className="grid grid-cols-2 gap-2">
             {publicNavItems.map((item) => {
-              const isActive = pathname === item.href;
+              const active = isActive(item.href);
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     onClick={closeMenu}
-                    aria-current={isActive ? "page" : undefined}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
-                      "block rounded-md px-3 py-2.5 text-base font-medium",
-                      "focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none",
-                      isActive
-                        ? "bg-zinc-100 text-zinc-900"
-                        : "text-zinc-700 hover:bg-zinc-50",
+                      "block rounded-xl px-3.5 py-3 text-sm font-medium",
+                      focusRing,
+                      active
+                        ? "bg-zinc-950 text-white"
+                        : "bg-zinc-100/70 text-zinc-700 hover:bg-brand-50 hover:text-brand-700",
                     )}
                   >
                     {item.label}
@@ -111,7 +137,7 @@ export function SiteHeader() {
                 </li>
               );
             })}
-            <li className="mt-2 border-t border-zinc-200 pt-3">
+            <li className="col-span-2 mt-2">
               <Button
                 href={signInNavItem.href}
                 onClick={closeMenu}

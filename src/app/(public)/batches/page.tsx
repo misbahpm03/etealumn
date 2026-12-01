@@ -36,7 +36,7 @@ export default async function BatchesPage() {
                 <Card className="p-4 transition-colors hover:border-zinc-400">
                   <Link
                     href={routes.public.batchDetail(batch.id)}
-                    className="text-base font-semibold text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:outline-none"
+                    className="text-base font-semibold text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
                   >
                     {batch.name}
                   </Link>

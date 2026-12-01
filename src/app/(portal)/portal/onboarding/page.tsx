@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Onboarding" };
 
 const linkClassName =
   "rounded text-sm font-medium text-zinc-900 underline hover:text-zinc-600 " +
-  "focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none";
+  "focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none";
 
 /**
  * Derived onboarding checklist — every step is computed from live records

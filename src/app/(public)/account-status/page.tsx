@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Container } from "@/components/ui/container";
+import { AuthShell } from "@/components/layout/auth-shell";
 import { PageHeader } from "@/components/ui/page-header";
 import { SignOutButton } from "@/features/auth/sign-out-button";
 import {
@@ -85,11 +85,11 @@ export default async function AccountStatusPage() {
   }
 
   return (
-    <Container narrow className="py-10">
+    <AuthShell>
       <PageHeader eyebrow="Members" title={title} description={description} />
       <div className="mt-8">
         <SignOutButton />
       </div>
-    </Container>
+    </AuthShell>
   );
 }

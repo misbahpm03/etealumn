@@ -21,7 +21,7 @@ export function ProfileCard({ profile }: { profile: SafePublicProfile }) {
     .join(" · ");
 
   return (
-    <Card className="flex gap-4 p-4 transition-colors hover:border-zinc-400">
+    <Card className="group relative flex gap-4 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lift">
       {profile.hasPhoto ? (
         // Photo bytes come from the server endpoint (eligibility-checked,
         // short-lived signed URL) — the browser never sees storage paths.
@@ -32,12 +32,12 @@ export function ProfileCard({ profile }: { profile: SafePublicProfile }) {
           width={64}
           height={64}
           loading="lazy"
-          className="h-16 w-16 shrink-0 rounded-full bg-zinc-100 object-cover"
+          className="h-16 w-16 shrink-0 rounded-2xl bg-zinc-100 object-cover ring-1 ring-zinc-200"
         />
       ) : (
         <span
           aria-hidden="true"
-          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-xl font-semibold text-zinc-500"
+          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-brand-500 to-brand-800 font-display text-2xl font-semibold text-white shadow-glow"
         >
           {name.charAt(0).toUpperCase()}
         </span>
@@ -45,7 +45,7 @@ export function ProfileCard({ profile }: { profile: SafePublicProfile }) {
       <div className="min-w-0">
         <Link
           href={routes.public.alumniProfile(profile.slug)}
-          className="block truncate text-base font-semibold text-zinc-900 hover:underline focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:outline-none"
+          className="block truncate text-base font-semibold text-zinc-950 after:absolute after:inset-0 after:rounded-2xl group-hover:text-brand-700 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none"
         >
           {name}
         </Link>

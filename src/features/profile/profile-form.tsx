@@ -8,8 +8,8 @@ import { useRefreshOnSuccess } from "./use-refresh-on-success";
 const INITIAL_STATE: ProfileActionResult = { ok: false, error: "" };
 
 const inputClassName =
-  "block w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 " +
-  "placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-zinc-900 " +
+  "block w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 " +
+  "placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-brand-500 " +
   "focus-visible:ring-offset-1 focus-visible:outline-none disabled:opacity-60";
 const labelClassName = "mb-1 block text-sm font-medium text-zinc-900";
 const fieldErrorClassName = "mt-1 text-sm text-red-700";
@@ -229,7 +229,7 @@ export function ProfileForm({ profile }: { profile: Profile | null }) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-10 cursor-pointer items-center justify-center rounded-md bg-zinc-900 px-4 text-sm font-medium text-white hover:bg-zinc-700 disabled:cursor-wait disabled:opacity-70 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="inline-flex h-10 cursor-pointer items-center justify-center rounded-xl bg-linear-to-b from-brand-500 to-brand-700 px-4 text-sm font-semibold text-white shadow-glow ring-1 ring-inset ring-white/15 transition-all hover:-translate-y-px hover:to-brand-600 disabled:cursor-wait disabled:opacity-70 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {pending ? "Saving…" : "Save profile"}
         </button>

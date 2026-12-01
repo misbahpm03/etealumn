@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Container } from "@/components/ui/container";
+import { AuthShell } from "@/components/layout/auth-shell";
 import { PageHeader } from "@/components/ui/page-header";
 import { SignInForm } from "@/features/auth/sign-in-form";
 import { getCurrentAppUser } from "@/infrastructure/supabase/server-session";
@@ -47,7 +47,7 @@ export default async function SignInPage({
     : null;
 
   return (
-    <Container narrow className="py-10">
+    <AuthShell>
       <PageHeader
         eyebrow="Members"
         title="Sign In"
@@ -71,6 +71,6 @@ export default async function SignInPage({
         </p>
       ) : null}
       <SignInForm next={params.next} />
-    </Container>
+    </AuthShell>
   );
 }

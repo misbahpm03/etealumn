@@ -23,7 +23,7 @@ export default function RootError({ reset }: GlobalErrorProps) {
           <button
             type="button"
             onClick={reset}
-            className="mt-6 inline-flex h-10 cursor-pointer items-center justify-center rounded-md bg-zinc-900 px-4 text-sm font-medium text-white hover:bg-zinc-700 focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="mt-6 inline-flex h-10 cursor-pointer items-center justify-center rounded-xl bg-linear-to-b from-brand-500 to-brand-700 px-4 text-sm font-semibold text-white shadow-glow ring-1 ring-inset ring-white/15 transition-all hover:-translate-y-px hover:to-brand-600 focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             Reload page
           </button>
